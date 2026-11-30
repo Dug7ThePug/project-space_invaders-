@@ -4,10 +4,7 @@
 
 // Define static members
 sf::Texture GameSystem::spritesheet;
-
 std::vector<std::shared_ptr<Ship>> GameSystem::ships;
-
-sf::Sprite GameSystem::_invader;
 
 bool GameSystem::init() {
 
@@ -17,43 +14,52 @@ bool GameSystem::init() {
         return false;
     }
 
-    // Assign the texture to the temporary invader
-    _invader.setTexture(spritesheet);
+    const int size = Parameters::sprite_size;
 
-    // Select the first sprite
-    _invader.setTextureRect(
-        sf::IntRect(
-            0,
-            0,
-            Parameters::sprite_size,
-            Parameters::sprite_size
-        )
+    // First invader
+    std::shared_ptr<Invader> inv1 = std::make_shared<Invader>(
+        sf::IntRect(0, 0, size, size),
+        sf::Vector2f(100.f, 100.f)
     );
+
+    // Second invader
+    std::shared_ptr<Invader> inv2 = std::make_shared<Invader>(
+        sf::IntRect(size * 2, 0, size, size),
+        sf::Vector2f(200.f, 100.f)
+    );
+
+    // Third invader
+    std::shared_ptr<Invader> inv3 = std::make_shared<Invader>(
+        sf::IntRect(size * 4, 0, size, size),
+        sf::Vector2f(300.f, 100.f)
+    );
+
+    // Add all invaders to the vector
+    ships.push_back(inv1);
+    ships.push_back(inv2);
+    ships.push_back(inv3);
 
     return true;
 }
 
 void GameSystem::update(const float& dt) {
 
-    // Update all ships
-    for (const auto& ship : ships) {
-        ship->update(dt);
+    // Update every ship
+    for (std::shared_ptr<Ship>& s : ships) {
+        s->update(dt);
     }
 }
 
 void GameSystem::render(sf::RenderWindow& window) {
 
-    // Draw the temporary invader
-    window.draw(_invader);
-
-    // Draw all ships
-    for (const auto& ship : ships) {
-        window.draw(*ship);
+    // Render every ship
+    for (const std::shared_ptr<Ship>& s : ships) {
+        window.draw(*(s.get()));
     }
 }
 
 void GameSystem::clean() {
 
-    // Release the vector's ownership of all ships
+    // Release the ships
     ships.clear();
 }

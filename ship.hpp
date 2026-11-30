@@ -4,17 +4,13 @@
 
 class Ship : public sf::Sprite {
 public:
-    // Default constructor
+    // Constructors
     Ship();
-
-    // Copy constructor
     Ship(const Ship& s);
+    Ship(sf::IntRect ir);
 
     // Copy assignment operator
     Ship& operator=(const Ship& s) = default;
-
-    // Constructor that takes a texture rectangle
-    Ship(sf::IntRect ir);
 
     // Pure virtual destructor
     virtual ~Ship() = 0;
@@ -24,4 +20,15 @@ public:
 
 protected:
     sf::IntRect _sprite;
+};
+
+class Invader : public Ship {
+public:
+    // Constructors
+    Invader();
+    Invader(const Invader& inv);
+    Invader(sf::IntRect ir, sf::Vector2f pos);
+
+    // Override the Ship update function
+    void update(const float& dt) override;
 };
