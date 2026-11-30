@@ -7,10 +7,7 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 #### Setup Directories ####
 
-# Main output directory
 set(OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/bin/")
-
-# Output all DLLs into main build folder
 set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${OUTPUT_DIRECTORY})
 
 #### Add External Dependencies ####
@@ -19,9 +16,17 @@ add_subdirectory("lib/SFML")
 set(SFML_INCS "lib/SFML/include")
 link_directories("${CMAKE_BINARY_DIR}/lib/SFML/lib")
 
-#### Practical 3 - Space Invaders ####
+#### Space Invaders ####
 
-add_executable(space_invaders main.cpp)
+add_executable(space_invaders
+    main.cpp
+    game_parameters.hpp
+    game_system.hpp
+    game_system.cpp
+    ship.hpp
+    ship.cpp
+)
+
 target_include_directories(space_invaders PRIVATE ${SFML_INCS})
 target_link_libraries(space_invaders sfml-graphics)
 
