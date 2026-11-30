@@ -15,20 +15,27 @@ public:
     // Pure virtual destructor
     virtual ~Ship() = 0;
 
-    // Update function
+    // Ship functions
     virtual void update(const float& dt);
+    virtual void move_down();
 
 protected:
     sf::IntRect _sprite;
 };
 
+
 class Invader : public Ship {
 public:
+    // Shared invader movement properties
+    static bool direction;
+    static float speed;
+
     // Constructors
     Invader();
     Invader(const Invader& inv);
     Invader(sf::IntRect ir, sf::Vector2f pos);
 
-    // Override the Ship update function
+    // Invader functions
     void update(const float& dt) override;
+    void move_down() override;
 };
