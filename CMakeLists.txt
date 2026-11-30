@@ -25,6 +25,8 @@ add_executable(space_invaders
     game_system.cpp
     ship.hpp
     ship.cpp
+    bullet.hpp
+    bullet.cpp
 )
 
 target_include_directories(space_invaders PRIVATE ${SFML_INCS})

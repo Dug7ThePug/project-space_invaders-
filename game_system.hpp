@@ -7,10 +7,10 @@
 
 struct GameSystem {
 
-    // Shared game texture
+    // Shared texture
     static sf::Texture spritesheet;
 
-    // Vector of shared pointers to ships
+    // Collection containing player and invaders
     static std::vector<std::shared_ptr<Ship>> ships;
 
     // Game system functions
@@ -18,4 +18,5 @@ struct GameSystem {
     static void clean();
     static void update(const float& dt);
     static void render(sf::RenderWindow& window);
+    static void reset();
 };

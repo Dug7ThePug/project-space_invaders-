@@ -4,7 +4,6 @@
 
 int main() {
 
-    // Create the game window
     sf::RenderWindow window(
         sf::VideoMode(
             Parameters::game_width,
@@ -13,33 +12,30 @@ int main() {
         "Space Invaders"
     );
 
-    // Limit the framerate
     window.setFramerateLimit(Parameters::frame_rate);
 
-    // Initialise game system
     if (!GameSystem::init()) {
         return 1;
     }
 
     sf::Clock clock;
 
-    // Main game loop
     while (window.isOpen()) {
 
-        // Calculate delta time
         const float dt = clock.restart().asSeconds();
 
-        // Process events
         sf::Event event;
 
         while (window.pollEvent(event)) {
+
             if (event.type == sf::Event::Closed) {
                 window.close();
             }
         }
 
-        // Close game using Escape
-        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Escape)) {
+        if (sf::Keyboard::isKeyPressed(
+            sf::Keyboard::Escape)) {
+
             window.close();
         }
 
@@ -47,10 +43,8 @@ int main() {
             break;
         }
 
-        // Update game system
         GameSystem::update(dt);
 
-        // Render game
         window.clear();
 
         GameSystem::render(window);
@@ -58,7 +52,6 @@ int main() {
         window.display();
     }
 
-    // Clean up game resources
     GameSystem::clean();
 
     return 0;
